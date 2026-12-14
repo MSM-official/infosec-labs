@@ -1,6 +1,6 @@
 # Lab 11 - Network Security & Availability
 
-**Linked lecture:** Week 9 · Part 1–4  
+**Linked lecture:** Weeks 11 & 12 · Part 1–4  
 **Total marks:** 13  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

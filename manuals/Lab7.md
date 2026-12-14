@@ -1,6 +1,6 @@
 # Lab 7 - Hash Functions & Digital Signatures
 
-**Linked lecture:** Week 7 · Part 1–2 (Slides 5–28)  
+**Linked lecture:** Weeks 7 & 8 · Part 1–2 (Slides 5–28)  
 **Total marks:** 10  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

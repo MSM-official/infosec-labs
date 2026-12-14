@@ -1,6 +1,6 @@
 # Lab 14 - Security of AI Systems
 
-**Linked lecture:** Week 11 · all parts  
+**Linked lecture:** Weeks 15 & 16 · all parts  
 **Total marks:** 10  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

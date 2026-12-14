@@ -1,6 +1,6 @@
 # Lab 13 - Malware, Supply Chain & Incident Response
 
-**Linked lecture:** Week 10 · Part 3–4  
+**Linked lecture:** Weeks 13 & 14 · Part 3–4  
 **Total marks:** 9  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

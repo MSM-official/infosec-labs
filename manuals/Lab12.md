@@ -1,6 +1,6 @@
 # Lab 12 - Injection & Web Attacks
 
-**Linked lecture:** Week 10 · Part 1–2  
+**Linked lecture:** Weeks 13 & 14 · Part 1–2  
 **Total marks:** 12  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

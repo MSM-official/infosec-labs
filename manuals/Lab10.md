@@ -1,6 +1,6 @@
 # Lab 10 - Access Control & JWT
 
-**Linked lecture:** Week 8 · Part 3–4 (Slides 26–39)  
+**Linked lecture:** Weeks 9 & 10 · Part 3–4 (Slides 26–39)  
 **Total marks:** 11  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

@@ -1,6 +1,6 @@
 # Lab 8 - Diffie-Hellman, MITM & PKI
 
-**Linked lecture:** Week 7 · Part 3–4 (Slides 31–46)  
+**Linked lecture:** Weeks 7 & 8 · Part 3–4 (Slides 31–46)  
 **Total marks:** 12  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

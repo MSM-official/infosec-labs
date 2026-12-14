@@ -1,6 +1,6 @@
 # Lab 9 - Passwords, Salting & TOTP
 
-**Linked lecture:** Week 8 · Part 1–2 (Slides 5–23)  
+**Linked lecture:** Weeks 9 & 10 · Part 1–2 (Slides 5–23)  
 **Total marks:** 11  
 **Submit on:** the lab portal (link from your instructor). Your own values are generated from your roll number.
 

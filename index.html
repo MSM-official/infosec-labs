@@ -86,7 +86,7 @@ const fix = (x,d) => Number(x.toFixed(d));
 /* ---------- lab definitions ---------- */
 /* task: {t:title, pts, type:'num'|'text'|'mcq', gen(r,ctx)->p, q(p)->html, py:code, ans:async p->expected, tol, opts(p)->[..], check(input,exp,p)} */
 const LABS = [
-{ n:7, title:"Hash Functions & Digital Signatures", lec:"Week 7 · Part 1–2 (Slides 5–28)",
+{ n:7, title:"Hash Functions & Digital Signatures", lec:"Weeks 7 & 8 · Part 1–2 (Slides 5–28)",
   recap:["A hash gives a fixed-size digest; a one-character change flips about half of the bits (avalanche effect).",
          "An n-bit hash gives only about 2^(n/2) collision resistance (birthday attack).",
          "Signature: s = h^d mod n with the private key; verify by checking s^e mod n = h with the public key.",
@@ -112,7 +112,7 @@ const LABS = [
   { t:"Non-repudiation", pts:1, type:"mcq", gen:()=>({}), q:()=>"Which of these gives <b>non-repudiation</b>?",
     opts:()=>["HMAC-SHA256 tag","Digital signature (Ed25519)","Plain SHA-256 hash","AES-GCM authentication tag"], ans:async()=>1 }
   ]},
-{ n:8, title:"Diffie-Hellman, MITM & PKI", lec:"Week 7 · Part 3–4 (Slides 31–46)",
+{ n:8, title:"Diffie-Hellman, MITM & PKI", lec:"Weeks 7 & 8 · Part 3–4 (Slides 31–46)",
   recap:["Alice sends A = g^a mod p and Bob sends B = g^b mod p; both compute K = g^(ab) mod p.",
          "Eve sees g, p, A and B, but must solve the discrete log to find a.",
          "Unauthenticated DH falls to man-in-the-middle; TLS signs the DH values with a certified key.",
@@ -138,7 +138,7 @@ const LABS = [
   { t:"What is a certificate?", pts:1, type:"mcq", gen:()=>({}), q:()=>"An X.509 certificate is mainly…",
     opts:()=>["The server's private key, encrypted by the CA","A CA's signature binding a name to a public key","A shared secret between browser and server","A hash of the website's HTML"], ans:async()=>1 }
   ]},
-{ n:9, title:"Passwords, Salting & TOTP", lec:"Week 8 · Part 1–2 (Slides 5–23)",
+{ n:9, title:"Passwords, Salting & TOTP", lec:"Weeks 9 & 10 · Part 1–2 (Slides 5–23)",
   recap:["Entropy of a random password = L × log2(N) bits.",
          "Unsalted hashes can be cracked once with a precomputed table; equal passwords give equal hashes.",
          "Store salted, slow hashes (PBKDF2, scrypt, bcrypt, Argon2id).",
@@ -165,7 +165,7 @@ const LABS = [
   { t:"Counting factors", pts:1, type:"mcq", gen:()=>({}), q:()=>"Password + security question + PIN is how many authentication factors?",
     opts:()=>["One","Two","Three","Depends on the PIN length"], ans:async()=>0 }
   ]},
-{ n:10, title:"Access Control & JWT", lec:"Week 8 · Part 3–4 (Slides 26–39)",
+{ n:10, title:"Access Control & JWT", lec:"Weeks 9 & 10 · Part 3–4 (Slides 26–39)",
   recap:["Unix permissions: r = 4, w = 2, x = 1 for owner, group and others.",
          "Bell-LaPadula (confidentiality): no read up, no write down.",
          "Biba (integrity): no read down, no write up.",
@@ -201,7 +201,7 @@ const LABS = [
   { t:"IDOR", pts:1, type:"mcq", gen:()=>({}), q:()=>"A logged-in student changes <code>/marks?id=2023-AI-042</code> to <code>…043</code> and sees a classmate's marks. The missing check is…",
     opts:()=>["Password strength","Ownership/role check on the requested record","TLS certificate validation","Rate limiting"], ans:async()=>1 }
   ]},
-{ n:11, title:"Network Security & Availability", lec:"Week 9 · Part 1–4",
+{ n:11, title:"Network Security & Availability", lec:"Weeks 11 & 12 · Part 1–4",
   recap:["Layer attacks: ARP spoofing (L2), IP spoofing (L3), port scanning (L4), DNS spoofing (L7).",
          "Amplification factor = response size ÷ request size.",
          "IDS base-rate problem: with rare attacks, most alerts are false alarms.",
@@ -230,7 +230,7 @@ const LABS = [
   { t:"ARP spoofing", pts:1, type:"mcq", gen:()=>({}), q:()=>"ARP spoofing attacks which layer, and which CIA properties?",
     opts:()=>["Layer 2 (link) – confidentiality and integrity","Layer 3 (network) – availability only","Layer 4 (transport) – reconnaissance","Layer 7 (application) – availability only"], ans:async()=>0 }
   ]},
-{ n:12, title:"Injection & Web Attacks", lec:"Week 10 · Part 1–2",
+{ n:12, title:"Injection & Web Attacks", lec:"Weeks 13 & 14 · Part 1–2",
   recap:["SQL injection: user data is pasted into the query and treated as code. Fix: parameterized queries.",
          "XSS: user data is rendered as HTML. Fix: encode & < > \" ' on output, CSP.",
          "CSRF: the browser sends cookies automatically. Fix: CSRF tokens, SameSite cookies.",
@@ -257,7 +257,7 @@ const LABS = [
   { t:"Command injection", pts:1, type:"mcq", gen:()=>({}), q:()=>"A web tool runs <code>os.system(\"ping -c 1 \" + host)</code>. Which input is a command injection?",
     opts:()=>["8.8.8.8","uet.edu.pk","8.8.8.8; cat /etc/passwd","::1"], ans:async()=>2 }
   ]},
-{ n:13, title:"Malware, Supply Chain & Incident Response", lec:"Week 10 · Part 3–4",
+{ n:13, title:"Malware, Supply Chain & Incident Response", lec:"Weeks 13 & 14 · Part 3–4",
   recap:["Supply chain: verify downloads against a signed or published hash before installing.",
          "Ransomware output is encrypted, so its byte entropy is close to 8 bits/byte.",
          "Malware hides strings with simple XOR encoding; analysts decode them.",
@@ -283,7 +283,7 @@ const LABS = [
   { t:"Ransomware recovery", pts:1, type:"mcq", gen:()=>({}), q:()=>"The lab GPU server is encrypted by ransomware. What makes recovery possible without paying?",
     opts:()=>["A RAID-1 mirror","Antivirus that runs after the infection","Offline or immutable backups (3-2-1 rule)","A longer admin password"], ans:async()=>2 }
   ]},
-{ n:14, title:"Security of AI Systems", lec:"Week 11 · all parts",
+{ n:14, title:"Security of AI Systems", lec:"Weeks 15 & 16 · all parts",
   recap:["FGSM: x_adv = clip(x + ε · sign(∇x L), 0, 1); a tiny ε can flip a prediction.",
          "Differential privacy: Laplace noise with scale b = Δ / ε; a smaller ε means more noise and more privacy.",
          "Prompt injection: instructions hidden in data the model reads. The model cannot be its own reference monitor.",

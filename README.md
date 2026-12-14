@@ -4,14 +4,14 @@ Interactive lab portal for the Information Security course (UET Lahore). Student
 
 | Lab | Lecture | Topic | Manual |
 |---|---|---|---|
-| 7 | Week 7 | Hash functions & digital signatures | [Lab7.md](manuals/Lab7.md) |
-| 8 | Week 7 | Diffie-Hellman, MITM & PKI | [Lab8.md](manuals/Lab8.md) |
-| 9 | Week 8 | Passwords, salting & TOTP | [Lab9.md](manuals/Lab9.md) |
-| 10 | Week 8 | Access control & JWT | [Lab10.md](manuals/Lab10.md) |
-| 11 | Week 9 | Network security & availability | [Lab11.md](manuals/Lab11.md) |
-| 12 | Week 10 | Injection & web attacks | [Lab12.md](manuals/Lab12.md) |
-| 13 | Week 10 | Malware, supply chain & incident response | [Lab13.md](manuals/Lab13.md) |
-| 14 | Week 11 | Security of AI systems | [Lab14.md](manuals/Lab14.md) |
+| 7 | Weeks 7 & 8 | Hash functions & digital signatures | [Lab7.md](manuals/Lab7.md) |
+| 8 | Weeks 7 & 8 | Diffie-Hellman, MITM & PKI | [Lab8.md](manuals/Lab8.md) |
+| 9 | Weeks 9 & 10 | Passwords, salting & TOTP | [Lab9.md](manuals/Lab9.md) |
+| 10 | Weeks 9 & 10 | Access control & JWT | [Lab10.md](manuals/Lab10.md) |
+| 11 | Weeks 11 & 12 | Network security & availability | [Lab11.md](manuals/Lab11.md) |
+| 12 | Weeks 13 & 14 | Injection & web attacks | [Lab12.md](manuals/Lab12.md) |
+| 13 | Weeks 13 & 14 | Malware, supply chain & incident response | [Lab13.md](manuals/Lab13.md) |
+| 14 | Weeks 15 & 16 | Security of AI systems | [Lab14.md](manuals/Lab14.md) |
 
 ## How it works
 
