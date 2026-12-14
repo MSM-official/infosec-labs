@@ -327,8 +327,9 @@ function boot(){
   $("who").textContent = `${ctx.name} · ${ctx.roll}${ctx.sec?" · "+ctx.sec:""}`;
   const tabs=$("tabs"); tabs.innerHTML="";
   LABS.forEach(L=>{ const b=document.createElement("button"); b.innerHTML=`Lab ${L.n}<small>${esc(L.lec.split("·")[0])}</small>`; b.onclick=()=>openLab(L.n); b.id="tab"+L.n; tabs.appendChild(b); });
-  const want = Number(new URLSearchParams(location.search).get("lab")) || store.get("isl:last") || 7;
-  openLab(LABS.some(l=>l.n===want)?want:7);
+  const go = q => { const want = Number(q) || store.get("isl:last") || 7; openLab(LABS.some(l=>l.n===want)?want:7); };
+  if(typeof google!=="undefined" && google.script && google.script.url) google.script.url.getLocation(loc=>go(loc.parameter.lab));
+  else go(new URLSearchParams(location.search).get("lab"));
 }
 
 async function openLab(n){
