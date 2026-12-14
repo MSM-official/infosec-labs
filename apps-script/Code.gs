@@ -23,9 +23,16 @@ function getSheet_() {
   return sh;
 }
 
+function normRoll_(v) {
+  var m = String(v || '').toUpperCase().replace(/\s+/g, '').match(/^2025-S-AI-(\d{1,3})$/);
+  if (!m || parseInt(m[1], 10) < 1) return null;
+  return '2025-S-AI-' + parseInt(m[1], 10);
+}
+
 /** Labs this roll number has already submitted (the page uses this to close them). */
 function getSubmitted(roll) {
-  roll = String(roll || '').trim().toUpperCase();
+  roll = normRoll_(roll);
+  if (!roll) return [];
   var data = getSheet_().getDataRange().getValues(), labs = [];
   for (var i = 1; i < data.length; i++) {
     if (String(data[i][1]).toUpperCase() === roll) labs.push({ lab: Number(data[i][4]), score: Number(data[i][5]), max: Number(data[i][6]) });
@@ -38,7 +45,7 @@ function saveResult(r) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    var roll = String(r.roll || '').trim().toUpperCase();
+    var roll = normRoll_(r.roll);
     var lab = Number(r.lab);
     var score = Number(r.score), max = Number(r.max);
     if (!roll || !lab || isNaN(score) || isNaN(max) || score < 0 || score > max) {
