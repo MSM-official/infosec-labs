@@ -17,7 +17,8 @@ Interactive lab portal for the Information Security course (UET Lahore). Student
 
 - Each student's values are generated from their roll number, so copying answers does not work.
 - 2 tries per task: full marks on the first try, half marks on the second.
-- Scores are saved to the **Results** sheet (best score per roll number and lab, plus the answers given).
+- Each lab can be submitted **once** per roll number. After that it is closed on every device (the portal checks the sheet).
+- Scores are saved to the **Results** sheet (score per roll number and lab, plus the answers given). To let a student redo a lab, delete their row.
 
 ## Deploy (instructor)
 

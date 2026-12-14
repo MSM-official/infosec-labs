@@ -23,7 +23,17 @@ function getSheet_() {
   return sh;
 }
 
-/** Called from the page with google.script.run. Keeps the BEST score per roll + lab. */
+/** Labs this roll number has already submitted (the page uses this to close them). */
+function getSubmitted(roll) {
+  roll = String(roll || '').trim().toUpperCase();
+  var data = getSheet_().getDataRange().getValues(), labs = [];
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][1]).toUpperCase() === roll) labs.push({ lab: Number(data[i][4]), score: Number(data[i][5]), max: Number(data[i][6]) });
+  }
+  return labs;
+}
+
+/** Called from the page with google.script.run. ONE submission per roll + lab; later ones are refused. */
 function saveResult(r) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -36,26 +46,15 @@ function saveResult(r) {
     }
     var sh = getSheet_();
     var data = sh.getDataRange().getValues();
-    var row = -1;
     for (var i = 1; i < data.length; i++) {
-      if (String(data[i][1]).toUpperCase() === roll && Number(data[i][4]) === lab) { row = i + 1; break; }
+      if (String(data[i][1]).toUpperCase() === roll && Number(data[i][4]) === lab) {
+        return { ok: false, closed: true, best: Number(data[i][5]), max: Number(data[i][6]) };
+      }
     }
-    var vals = [new Date(), roll, String(r.name || ''), String(r.section || ''), lab, score, max,
-                Math.round(score / max * 1000) / 10, 1, String(r.marks || ''),
-                JSON.stringify(r.answers || {}).slice(0, 45000)];
-    if (row === -1) {
-      sh.appendRow(vals);
-      return { ok: true, best: score, submissions: 1 };
-    }
-    var prevScore = Number(data[row - 1][5]);
-    var subs = Number(data[row - 1][8] || 1) + 1;
-    if (score >= prevScore) {
-      vals[8] = subs;
-      sh.getRange(row, 1, 1, vals.length).setValues([vals]);
-      return { ok: true, best: score, submissions: subs };
-    }
-    sh.getRange(row, 9).setValue(subs);
-    return { ok: true, best: prevScore, submissions: subs };
+    sh.appendRow([new Date(), roll, String(r.name || ''), String(r.section || ''), lab, score, max,
+                  Math.round(score / max * 1000) / 10, 1, String(r.marks || ''),
+                  JSON.stringify(r.answers || {}).slice(0, 45000)]);
+    return { ok: true, closed: true, best: score, max: max };
   } finally {
     lock.releaseLock();
   }

@@ -313,7 +313,7 @@ const LABS = [
 ];
 
 /* ---------- state ---------- */
-let ctx = null, cur = null, params = [];
+let ctx = null, cur = null, params = [], closed = {};
 const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
 const $ = id => document.getElementById(id);
 function shuffled(a,i){ const r=rng(fnv(ctx.roll+"|mcq"+cur.n+"|"+i)); a=a.slice(); for(let k=a.length-1;k>0;k--){ const j=r(k+1); [a[k],a[j]]=[a[j],a[k]]; } return a; }
@@ -329,6 +329,8 @@ function boot(){
   $("who").textContent = `${ctx.name} · ${ctx.roll}${ctx.sec?" · "+ctx.sec:""}`;
   const tabs=$("tabs"); tabs.innerHTML="";
   LABS.forEach(L=>{ const b=document.createElement("button"); b.innerHTML=`Lab ${L.n}<small>${esc(L.lec.split("·")[0])}</small>`; b.onclick=()=>openLab(L.n); b.id="tab"+L.n; tabs.appendChild(b); });
+  closed = store.get("isl:closed:"+ctx.roll) || {};
+  if(typeof google!=="undefined" && google.script && google.script.run) google.script.run.withSuccessHandler(list=>{ (list||[]).forEach(x=>closed[x.lab]={score:x.score,max:x.max}); store.set("isl:closed:"+ctx.roll,closed); if(cur && closed[cur.n]) applyLock(); }).getSubmitted(ctx.roll);
   const go = q => { const want = Number(q) || store.get("isl:last") || 7; openLab(LABS.some(l=>l.n===want)?want:7); };
   if(typeof google!=="undefined" && google.script && google.script.url) google.script.url.getLocation(loc=>go(loc.parameter.lab));
   else go(new URLSearchParams(location.search).get("lab"));
@@ -344,7 +346,7 @@ async function openLab(n){
   const v=$("labView");
   v.innerHTML = `<div class="card"><h2 style="margin:0 0 4px">Lab ${n} – ${esc(cur.title)}</h2><div class="mute">Linked lecture: ${esc(cur.lec)}</div>
     <h3 style="margin:12px 0 4px;font-size:15px">Theory recap</h3><ul class="recap">${cur.recap.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-    <p class="mute">How to work: solve each task in Python (open the code hint if you get stuck), type your answer and press <b>Check</b>. You get <b>2 tries</b> per task: full marks on the first try, half marks on the second. When you are done, press <b>Submit score to instructor</b>.</p></div>`;
+    <p class="mute">How to work: solve each task in Python (open the code hint if you get stuck), type your answer and press <b>Check</b>. You get <b>2 tries</b> per task: full marks on the first try, half marks on the second. When you are done, press <b>Submit score to instructor</b>. <b>You can submit each lab only once</b>; after that the lab is closed.</p></div>`;
   for(let i=0;i<cur.tasks.length;i++){
     const t=cur.tasks[i], p=params[i], s=st[i]||{};
     const c=document.createElement("div"); c.className="card task";
@@ -359,6 +361,14 @@ async function openLab(n){
     paint(i,s);
   }
   updateScore();
+  applyLock();
+}
+function applyLock(){
+  const c = closed[cur.n], btn=$("submitBtn"), m=$("submitMsg");
+  if(!c){ btn.disabled=false; btn.textContent="Submit score to instructor"; return; }
+  document.querySelectorAll("#labView input, #labView .task button").forEach(e=>e.disabled=true);
+  if(!$("closedNote")){ const d=document.createElement("div"); d.id="closedNote"; d.className="card"; d.style.cssText="background:#e8f5ee;border-color:#9fd3b4;font-weight:600;color:#1d7a46"; d.textContent=`Lab ${cur.n} is submitted and closed. Recorded score: ${c.score} / ${c.max}. It cannot be attempted again.`; $("labView").prepend(d); }
+  btn.disabled=true; btn.textContent="Lab closed"; m.className="fb ok"; m.textContent=`Submitted: ${c.score}/${c.max}`;
 }
 
 function paint(i,s){
@@ -391,13 +401,14 @@ function tally(){ const st=store.get(stateKey(cur.n))||{}; let sc=0,mx=0; const 
 function updateScore(){ const x=tally(); $("scoreTxt").textContent=`${x.sc} / ${x.mx}`; $("labTxt").textContent=`Lab ${cur.n} · ${x.doneCount}/${cur.tasks.length} tasks finished`; $("submitMsg").textContent=""; }
 
 function submit(){
+  if(closed[cur.n]) return;
   const x=tally();
   if(x.doneCount<cur.tasks.length && !confirmSubmit(x)) return;
   const payload={roll:ctx.roll,name:ctx.name,section:ctx.sec,lab:cur.n,score:x.sc,max:x.mx,marks:x.marks,answers:x.answers};
   const m=$("submitMsg");
   if(typeof google==="undefined"||!google.script){ m.className="fb warn"; m.textContent="Preview mode: not connected to the instructor's sheet."; return; }
   $("submitBtn").disabled=true; m.className="fb"; m.textContent="Submitting…";
-  google.script.run.withSuccessHandler(res=>{ $("submitBtn").disabled=false; m.className="fb ok"; m.textContent=`Saved ✓  Best recorded: ${res.best}/${x.mx}`; })
+  google.script.run.withSuccessHandler(res=>{ closed[cur.n]={score:res.best,max:res.max}; store.set("isl:closed:"+ctx.roll,closed); applyLock(); if(!res.ok){ m.className="fb warn"; m.textContent=`Already submitted earlier: ${res.best}/${res.max}. Lab closed.`; } })
     .withFailureHandler(err=>{ $("submitBtn").disabled=false; m.className="fb bad"; m.textContent="Could not save: "+err.message; }).saveResult(payload);
 }
 let pendingConfirm=false;
